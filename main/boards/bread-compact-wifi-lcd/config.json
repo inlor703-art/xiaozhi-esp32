@@ -5,8 +5,11 @@
         {
             "name": "bread-compact-wifi-lcd",
             "sdkconfig_append": [
+                "CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y",
+                "CONFIG_SPIRAM_MODE_OCT=y",
                 "CONFIG_LCD_GC9A01_240X240=y"
             ]
         }
     ]
 }
+
