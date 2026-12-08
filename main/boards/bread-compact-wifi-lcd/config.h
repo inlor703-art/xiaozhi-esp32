@@ -6,20 +6,20 @@
 #define AUDIO_INPUT_SAMPLE_RATE  16000
 #define AUDIO_OUTPUT_SAMPLE_RATE 24000
 
-// 如果使用 Duplex I2S 模式，请注释下面一行
+// وضع Simplex I2S (منافذ منفصلة للمايكروفون والسماعة)
 #define AUDIO_I2S_METHOD_SIMPLEX
 
 #ifdef AUDIO_I2S_METHOD_SIMPLEX
 
-// ==========================================
-// دبابيس الصوت (كما هي في كودك الأصلي)
-// ==========================================
+// منافذ مايكروفون INMP441
 #define AUDIO_I2S_MIC_GPIO_WS   GPIO_NUM_4
 #define AUDIO_I2S_MIC_GPIO_SCK  GPIO_NUM_5
 #define AUDIO_I2S_MIC_GPIO_DIN  GPIO_NUM_6
+
+// منافذ مضخم الصوت MAX98357A
 #define AUDIO_I2S_SPK_GPIO_DOUT GPIO_NUM_7
-#define AUDIO_I2S_SPK_GPIO_BCLK GPIO_NUM_15
-#define AUDIO_I2S_SPK_GPIO_LRCK GPIO_NUM_16
+#define AUDIO_I2S_SPK_GPIO_BCLK GPIO_NUM_16
+#define AUDIO_I2S_SPK_GPIO_LRCK GPIO_NUM_17
 
 #else
 
@@ -29,29 +29,20 @@
 #define AUDIO_I2S_GPIO_DOUT GPIO_NUM_7
 
 #endif
-
-
-#define BUILTIN_LED_GPIO        GPIO_NUM_48
 #define BOOT_BUTTON_GPIO        GPIO_NUM_0
 #define TOUCH_BUTTON_GPIO       GPIO_NUM_NC
-#define VOLUME_UP_BUTTON_GPIO   GPIO_NUM_NC
-#define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_NC
+#define ASR_BUTTON_GPIO         GPIO_NUM_NC
+#define BUILTIN_LED_GPIO        GPIO_NUM_48
 
-// ==========================================
-// دبابيس الشاشة (تم تعديلها لتطابق توصيلك)
-// ==========================================
-#define DISPLAY_BACKLIGHT_PIN GPIO_NUM_7
-#define DISPLAY_MOSI_PIN      GPIO_NUM_5
-#define DISPLAY_CLK_PIN       GPIO_NUM_4
-#define DISPLAY_DC_PIN        GPIO_NUM_15
-#define DISPLAY_RST_PIN       GPIO_NUM_6
-#define DISPLAY_CS_PIN        GPIO_NUM_16
+// منافذ شاشة GC9A01 كما هي موصولة عندك (10, 11, 12, 13, 14)
+#define DISPLAY_BACKLIGHT_PIN GPIO_NUM_NC
+#define DISPLAY_CS_PIN        GPIO_NUM_10
+#define DISPLAY_MOSI_PIN      GPIO_NUM_11
+#define DISPLAY_CLK_PIN       GPIO_NUM_12
+#define DISPLAY_DC_PIN        GPIO_NUM_13
+#define DISPLAY_RST_PIN       GPIO_NUM_14
 
-
-// ==========================================
-// إعدادات شاشة GC9A01 الدائرية
-// ==========================================
-#ifdef CONFIG_LCD_GC9A01_240X240
+// تعريف شاشة GC9A01 الدائرية 240x240
 #define LCD_TYPE_GC9A01_SERIAL
 #define DISPLAY_WIDTH   240
 #define DISPLAY_HEIGHT  240
@@ -64,11 +55,5 @@
 #define DISPLAY_OFFSET_Y  0
 #define DISPLAY_BACKLIGHT_OUTPUT_INVERT false
 #define DISPLAY_SPI_MODE 0
-#endif
-
-// (تم حذف باقي الشاشات ST7789 و ILI9341 لتوفير المساحة ومنع التعارض)
-
-// A MCP Test: Control a lamp
-#define LAMP_GPIO GPIO_NUM_18
 
 #endif // _BOARD_CONFIG_H_
