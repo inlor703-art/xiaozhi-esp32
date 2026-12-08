@@ -6,13 +6,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:v5.4
+      image: espressif/idf:v5.4.1
     steps:
       - uses: actions/checkout@v4
       - name: Build Firmware
         run: |
-          python scripts/release.py bread-compact-wifi-lcd
+          idf.py set-target esp32s3
+          echo "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_LCD=y" >> sdkconfig.defaults
+          echo "CONFIG_LCD_GC9A01_240X240=y" >> sdkconfig.defaults
+          echo "CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y" >> sdkconfig.defaults
+          echo "CONFIG_SPIRAM=y" >> sdkconfig.defaults
+          echo "CONFIG_SPIRAM_MODE_OCT=y" >> sdkconfig.defaults
+          idf.py reconfigure
+          idf.py build
+          esptool.py --chip esp32s3 merge_bin -o merged-binary.bin --flash_mode dio --flash_size 16MB 0x0 build/bootloader/bootloader.bin 0x8000 build/partition_table/partition-table.bin 0xd000 build/ota_data_initial.bin 0x20000 build/xiaozhi.bin
       - uses: actions/upload-artifact@v4
         with:
           name: my-xiaozhi-gc9a01
-          path: releases/*.zip
+          path: merged-binary.bin
